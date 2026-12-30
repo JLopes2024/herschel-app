@@ -1,4 +1,4 @@
-import { useRef, type KeyboardEvent, type PointerEvent } from 'react'
+import { useEffect, useRef, type KeyboardEvent, type PointerEvent } from 'react'
 
 export type Point = { x: number; y: number }
 type Bounds = { left: number; right: number; top: number; bottom: number }
@@ -13,6 +13,18 @@ function localPoint(event: PointerEvent<SVGGElement>) {
 export function useDraggable(position: Point, bounds: Bounds, onMove: (p: Point) => void) {
   const drag = useRef<Drag | null>(null)
 
+  const pending = useRef<{x:number;y:number;frame:number} | null>(null)
+  useEffect(() => () => {
+    if (pending.current) cancelAnimationFrame(pending.current.frame)
+  }, [])
+
+  function flush() {
+    const point = pending.current
+    if (!point) return
+    pending.current = null
+    move(point.x, point.y)
+  }
+
   function move(x: number, y: number) {
     onMove({
       x: Math.max(bounds.left, Math.min(x, bounds.right)),
@@ -21,7 +33,12 @@ export function useDraggable(position: Point, bounds: Bounds, onMove: (p: Point)
   }
 
   function end(event: PointerEvent<SVGGElement>) {
-    if (drag.current?.id === event.pointerId) drag.current = null
+    if (drag.current?.id !== event.pointerId) return
+    drag.current = null
+    if (pending.current) {
+      cancelAnimationFrame(pending.current.frame)
+      flush()
+    }
   }
 
   return {
@@ -37,7 +54,9 @@ export function useDraggable(position: Point, bounds: Bounds, onMove: (p: Point)
       const offset = drag.current
       if (offset?.id !== event.pointerId) return
       const p = localPoint(event)
-      if (p) move(p.x - offset.x, p.y - offset.y)
+      if (!p) return
+      const frame = pending.current?.frame ?? requestAnimationFrame(flush)
+      pending.current = { frame, x: p.x - offset.x, y: p.y - offset.y }
     },
     onPointerUp: end,
     onPointerCancel: end,

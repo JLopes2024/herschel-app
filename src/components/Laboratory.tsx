@@ -1,16 +1,26 @@
-import { useRef, useState, type PointerEvent } from 'react'
-import Thermometer from './Thermometer'
+import { memo, useMemo, useRef, useState, type PointerEvent } from 'react'
+import ThermometerView from './Thermometer'
 import { targetTemperature } from '../physics/temperature'
 import { useThermalSimulation } from '../hooks/useThermalSimulation'
-import Optics from './Optics'
+import OpticsView from './Optics'
 import { useSceneScale } from '../hooks/useSceneScale'
 import { projectLight } from '../physics/spectrum'
-import Prism from './Prism'
+import PrismView from './Prism'
 import { experiment } from '../config/experiment'
 import Window from './Window'
-import Glass from './Glass'
-import Dust from './Dust'
+import GlassView from './Glass'
+import DustView from './Dust'
 import { useSound } from '../hooks/useSound'
+
+const Prism = memo(PrismView)
+
+const Thermometer = memo(ThermometerView)
+
+const Optics = memo(OpticsView)
+
+const Glass = memo(GlassView)
+
+const Dust = memo(DustView)
 
 export default function Laboratory() {
   const [cycle,setCycle]=useState(0)
@@ -24,7 +34,8 @@ function Bench({reset}:{reset:()=>void}) {
   const dialog=useRef<HTMLDialogElement>(null)
   const {scene,scale}=useSceneScale()
   const {audio,enabled,toggle}=useSound(open)
-  const light=projectLight(open,prism,scale)
+  const light=useMemo(()=>projectLight(open,prism,scale),[open,prism,scale])
+  const [lightweight]=useState(()=>matchMedia('(pointer: coarse), (max-width: 900px)').matches)
   const reading=useThermalSimulation(targetTemperature(light,bulb))
   const contact=(e:PointerEvent<SVGSVGElement>)=>{
     if(e.type==='pointermove' && !e.buttons) return
@@ -47,9 +58,9 @@ function Bench({reset}:{reset:()=>void}) {
         <div className="paper" aria-label="Superfície branca" role="img"/>
         <div className="shade" aria-hidden="true"/>
         <Optics light={light}/>
-        {open && <Dust/>}
+        {open && !lightweight && <Dust/>}
         <Window open={open} onToggle={()=>{audio.current?.hinge(!open);setOpen(!open)}}/>
-        <Glass p={prism} scale={scale}/>
+        {!lightweight && <Glass p={prism} scale={scale}/>}
         <svg ref={scene} onPointerMove={contact} onPointerUp={contact} className="instruments" viewBox="0 0 1000 1000" preserveAspectRatio="none">
           <Prism scale={scale} position={prism} onMove={setPrism}/>
           <Thermometer position={bulb} onMove={setBulb} scale={scale} reading={reading}/>

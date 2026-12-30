@@ -25,7 +25,7 @@ footer {justify-content:center;position:relative;min-height:46px;color:#debf8a;b
 .metal {width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;color:#e2c28d;border-radius:50%}
 .metal svg {width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 footer .metal {position:absolute;right:6px}
-.scene {position:relative;isolation:isolate;overflow:hidden;background:url('../assets/laboratorio.webp') center/100% 100% no-repeat;user-select:none;-webkit-user-select:none}
+.scene {touch-action:none;position:relative;isolation:isolate;overflow:hidden;background:url('../assets/laboratorio.webp') center/100% 100% no-repeat;user-select:none;-webkit-user-select:none}
 .wall {position:absolute;inset:0 0 66.5%;background:url('../assets/slough.webp') center/100% 100%}
 .scene::after {content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 78% at 50% 40%,transparent 54%,#1c080549)}
 .window {position:absolute;inset:3.6% 31.2% auto;width:37.6%;height:29%;min-height:44px;perspective:800px}
@@ -82,4 +82,15 @@ dialog::backdrop {background:#100804b8}
 @media (orientation:landscape) and (max-height:560px){
  .lab {width:min(100%,135dvh)}
  .scene {background-size:100% 100%}
+}
+
+/* A captura do toque começa na superfície HTML, inclusive no WebKit. */
+.scene { -webkit-touch-callout: none; overscroll-behavior: contain }
+@media (pointer: coarse), (max-width: 900px) {
+  .lab .scene .instruments .thermometer,
+  .lab .scene .instruments .prism,
+  .scene .optics [filter], .scene .fan, .scene .contact, .scene .caustic { filter: none }
+  .scene .contact { opacity: .28 }
+  .scene .caustic { opacity: .21 }
+  .scene .optics path[filter] { display: none }
 }
