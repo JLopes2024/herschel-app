@@ -1,0 +1,85 @@
+* {box-sizing:border-box}
+body {margin:0;background:radial-gradient(ellipse,#321e11,#100b08 76%);color:#fbebc9;font-family:Georgia,'Times New Roman',serif}
+button {cursor:pointer;color:inherit;font:inherit;padding:0;background:none;border:0}
+button:focus-visible {outline:2px solid #ffe1a1;outline-offset:-3px}
+.lab {
+  width:min(100%,109dvh);margin:auto;height:100vh;height:100dvh;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;text-align:center;
+  background:#160e09;box-shadow:0 0 65px #0009;
+}
+header, footer {display:flex;align-items:center;background:linear-gradient(100deg,#24160c,#110c09);gap:8px}
+header {padding:clamp(5px,1.35vh,16px) 6px clamp(5px,1.35vh,16px) 3.5%;border-bottom:1px solid #906536}
+header div {text-align:left;margin-right:auto}
+h1 {font-weight:400;font-size:clamp(21px,min(6.6vw,4.6vh),40px);margin:2px 0;line-height:1}
+small {text-transform:uppercase;font-size:clamp(9px,2.35vw,12px);letter-spacing:.21em;color:#d6b479}
+output {
+  display:flex;justify-content:space-around;align-items:center;color:#291905;
+  background:linear-gradient(115deg,#966a33,#f8e4ad 33%,#dac188 70%,#916330);
+  border:3px ridge #a37b46;box-shadow:inset 0 0 6px #61402255,0 3px 6px black;
+  border-radius:5px;font:bold clamp(17px,min(5.2vw,3.3vh),28px) Georgia,serif;
+  font-variant-numeric:tabular-nums;white-space:nowrap;width:5.55em;padding:.25em .08em;text-shadow:0 1px #fff8;
+}
+output::before,output::after {content:'';width:4px;height:4px;border-radius:50%;background:#573918;box-shadow:0 1px #fff9}
+footer {justify-content:center;position:relative;min-height:46px;color:#debf8a;border-top:1px solid #694329;font-size:clamp(12px,3.25vw,16px);letter-spacing:.03em}
+.metal {width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;color:#e2c28d;border-radius:50%}
+.metal svg {width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+footer .metal {position:absolute;right:6px}
+.scene {position:relative;isolation:isolate;overflow:hidden;background:url('../assets/laboratorio.webp') center/100% 100% no-repeat;user-select:none;-webkit-user-select:none}
+.wall {position:absolute;inset:0 0 66.5%;background:url('../assets/slough.webp') center/100% 100%}
+.scene::after {content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 78% at 50% 40%,transparent 54%,#1c080549)}
+.window {position:absolute;inset:3.6% 31.2% auto;width:37.6%;height:29%;min-height:44px;perspective:800px}
+.frame {position:absolute;inset:0 0 14%;display:flex;perspective:720px}
+.leaf {
+  position:relative;width:50%;border:4px ridge #704229;transform-origin:left;
+  background:
+    linear-gradient(90deg,transparent 47%,#241609 48%,#633621 51%,transparent 53%),
+    repeating-linear-gradient(0deg,transparent 0 calc(33.33% - 3px),#261408 calc(33.33% - 3px),#563421 33.33%),
+    linear-gradient(120deg,#76756955,transparent 30%,#e8e4cc21 44%,transparent 47%),
+    linear-gradient(0deg,#111315af,#252a2fd4),url('../assets/campo.webp') left/200% 100%;
+  transition:transform .72s ease;box-shadow:inset 0 0 16px #100805,0 2px 5px #190e02;
+}
+.right {transform-origin:right;background-position:right}
+.leaf::after {content:'';position:absolute;top:45%;right:4%;width:5px;height:16%;border-radius:3px;background:linear-gradient(90deg,#573719,#dfc48c,#7e5224);box-shadow:1px 1px 3px #100900}
+.right::after {right:auto;left:4%}
+.leaf::before {content:'';position:absolute;inset:6% auto 6% -4px;width:5px;border-block:9px solid #2c1d13}
+.right::before {left:auto;right:-4px}
+[data-open=true] .left {transform:rotateY(-110deg)}
+[data-open=true] .right {transform:rotateY(110deg)}
+.label,dialog button {background:linear-gradient(#4f331e,#24140a);border:1px solid #c49e63;box-shadow:inset 0 0 0 2px #22140d,0 3px 5px #150905;border-radius:3px;padding:5px 12px}
+.label {position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(13px,2vh,17px)}
+.paper {position:absolute;inset:59% 5% 7%;background:linear-gradient(105deg,#cec4ab,#fffbed 34%,#f6efdb 70%,#e4d5b8);box-shadow:0 4px 5px #180d04aa,inset 0 0 19px #7b51252b;transform:perspective(1000px) rotateX(8deg);border:1px solid #fff8d4;transition:box-shadow .65s}
+.paper::after {content:'';position:absolute;inset:0;background:url('../assets/fibras.svg');mix-blend-mode:multiply;opacity:.26}
+.shade,.optics,.dust,.glass {position:absolute;pointer-events:none}
+.shade {inset:0;transition:opacity .7s;background:radial-gradient(ellipse at 50% 32%,#160c0944,#110a06bc)}
+[data-open=true] .shade {opacity:.13}
+[data-open=true] .paper {box-shadow:0 9px 8px #200e0199,inset 0 0 10px #6f482522}
+.wall::after {content:'';position:absolute;inset:0 0 -72%;opacity:0;transition:opacity .75s;background:radial-gradient(ellipse 50% 73% at 55% 40%,#ffe9ac66,transparent 80%);mix-blend-mode:screen}
+[data-open=true] .wall::after {opacity:1}
+.optics {inset:0;width:100%;height:100%}
+.dust {top:14%;left:18%;width:64%;height:41%}
+.glass {clip-path:polygon(4% 82%,34% 28%,64% 12.5%,96% 66%,66% 82%);opacity:.79}
+.caustic {opacity:0;filter:blur(3px)}
+[data-open=true] .caustic {opacity:.69}
+.prism:active .contact {opacity:.29;transform:translateY(14px)}
+.thermometer:active {filter:drop-shadow(4px 8px 5px #17090280)}
+[data-open=false] .thermometer {filter:brightness(.8) drop-shadow(1px 2px 2px #17090288)}
+dialog {background:#25170e;color:#ffeacf;border:1px solid #ad8a55;border-radius:6px;box-shadow:0 12px 60px #070301;padding:20px}
+dialog p {font-size:20px;margin:3px 0 20px}
+dialog button {min-height:44px;margin:3px}
+dialog::backdrop {background:#100804b8}
+@media (max-width:360px){header {padding-inline:8px 2px;gap:3px}small{letter-spacing:.12em}output{width:5.1em}}
+@media (orientation:landscape) and (max-height:560px){
+  .lab {width:min(100%,153dvh)}
+  header {padding:0 5px 0 14px}header div{display:flex;gap:12px;align-items:center}
+  h1{font-size:21px}small{font-size:10px;letter-spacing:.12em}
+  .label{font-size:12px;padding:3px 8px}
+  footer{font-size:13px}
+}
+@media (max-height:340px){header small{display:none}}
+@media (prefers-reduced-motion:reduce){.lab *,.wall::after{transition:none!important}}
+.fan {position:absolute;pointer-events:none;filter:blur(2px);mask-image:linear-gradient(black 77%,transparent)}
+@media (orientation:landscape) and (max-height:560px){
+ .lab {width:min(100%,135dvh)}
+ .scene {background-size:100% 100%}
+}

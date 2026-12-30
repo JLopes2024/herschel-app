@@ -1,0 +1,24 @@
+.instruments {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.prism {
+  pointer-events: all;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.prism:active { cursor: grabbing }
+.prism:focus-visible .hit { stroke: #fff3ce; stroke-width: 4px }
+.contact { filter: blur(6px); opacity: .62; transition: transform .7s }
+[data-open="true"] .contact { transform: translate(0, 9px) }
+[data-open="false"] .prism { filter: brightness(.77) }
+@media (prefers-reduced-motion: reduce) {
+  .contact { transition: none }
+}
